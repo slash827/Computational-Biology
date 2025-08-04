@@ -1,0 +1,93 @@
+{
+  "algorithm_config": {
+    "population_size": 30,
+    "generations_run": 1,
+    "max_generations": 50,
+    "selection_method": "roulette",
+    "crossover_method": "diagonal",
+    "mutation_method": "flip",
+    "crossover_probability": 0.8,
+    "mutation_probability": 0.15
+  },
+  "performance_metrics": {
+    "runtime_seconds": 1.1653809547424316,
+    "total_evaluations": 0,
+    "evaluations_per_second": 0.0,
+    "unique_patterns_discovered": 57,
+    "convergence_generation": null
+  },
+  "final_population": {
+    "best_fitness": 88.78849152919474,
+    "average_fitness": 86.24905145171006,
+    "diversity": 0.47742528735632184,
+    "valid_methuselahs_count": 0,
+    "stagnation_counter": 0
+  },
+  "best_individual": {
+    "fitness_score": 88.78849152919474,
+    "longevity": 50,
+    "max_population": 17,
+    "stability_score": 1.0,
+    "pattern": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  "top_methuselahs": [],
+  "convergence_data": {
+    "generation": [
+      0,
+      1
+    ],
+    "best_fitness": [
+      88.02285798684255,
+      88.78849152919474
+    ],
+    "avg_fitness": [
+      86.28849563416189,
+      86.24905145171006
+    ],
+    "diversity": [
+      0.4960919540229885,
+      0.47742528735632184
+    ],
+    "valid_methuselahs": [
+      0,
+      0
+    ]
+  },
+  "timestamp": "2025-08-04T19:25:22.848690"
+}

@@ -1,21 +1,43 @@
-from board import *
+"""
+Game module for backward compatibility.
+This module provides the old Game interface while using the new World class internally.
+"""
+
+from world_manager import World
+from config import DEFAULT_CONFIG
 
 
 class Game:
+    """
+    Legacy Game class for backward compatibility.
+    
+    This class maintains the original interface while using the new
+    refactored World class internally.
+    """
+    
     def __init__(self):
-        self.board = Board()
-        self.age = 0
-
+        """Initialize the game with default configuration."""
+        self.world = World(DEFAULT_CONFIG)
+    
+    @property
+    def board(self):
+        """Get the current board (for backward compatibility)."""
+        return self.world.board
+    
+    @property  
+    def age(self):
+        """Get the current age/generation of the simulation."""
+        return self.world.age
+    
     def next_generation(self):
-        new_board = copy.deepcopy(self.board)
-        for i in range(BOARD_SIZE):
-            for j in range(BOARD_SIZE):
-                cell = self.board.get_next_cell(i, j)
-                new_board.init_cell(i, j, cell[0], cell[1], cell[2], cell[3])
-
-        self.board = new_board
-        self.age += 1
-
+        """Advance the simulation by one generation."""
+        self.world.next_generation()
+    
     def next_amount_of_generations(self, amount: int):
-        for i in range(amount):
-            self.next_generation()
+        """
+        Advance the simulation by the specified number of generations.
+        
+        Args:
+            amount: Number of generations to advance
+        """
+        self.world.next_generations(amount)

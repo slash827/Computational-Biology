@@ -1,0 +1,4 @@
+# Cellular Automata Global Warming Simulation Requirements
+numpy>=1.21.0
+matplotlib>=3.5.0
+# tkinter is included with Python standard library

@@ -37,19 +37,48 @@ class Board:
         return arr
 
     def get_next_cell_state(self, x_index, y_index):
+        """Calculate the next state for a cell without modifying the board."""
         live_neighbors = len(self.get_live_neighbors(x_index, y_index))
         if self.grid[x_index][y_index] == 1:  # it's a live cell
             if 2 <= live_neighbors <= 3:
                 return 1
             else:
-                self.live_amount -= 1
                 return 0
         else:  # it's a dead cell
             if live_neighbors == 3:
-                self.live_amount += 1
                 return 1
             else:
                 return 0
+    
+    def next_generation(self):
+        """Advance the board to the next generation using Game of Life rules."""
+        new_grid = np.zeros_like(self.grid)
+        new_live_amount = 0
+        
+        for i in range(self.length):
+            for j in range(self.length):
+                new_state = self.get_next_cell_state(i, j)
+                new_grid[i, j] = new_state
+                if new_state == 1:
+                    new_live_amount += 1
+        
+        self.grid = new_grid
+        self.live_amount = new_live_amount
+        self.age += 1
+        
+        # Update statistics
+        if self.live_amount > self.most_lives_so_far:
+            self.most_lives_so_far = self.live_amount
+            self.most_lived_age = self.age
+            self.most_lived_grid = np.copy(self.grid)
+    
+    def next_amount_of_generations(self, amount: int):
+        """Advance the board by a specified number of generations."""
+        for _ in range(amount):
+            self.next_generation()
+            # Early termination if population dies out
+            if self.live_amount == 0:
+                break
 
     def next_generation(self):
         new_board = copy.deepcopy(self.grid)
